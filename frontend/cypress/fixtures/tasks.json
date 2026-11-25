@@ -1,0 +1,22 @@
+[
+  {
+    "id": "task-101",
+    "title": "Revisar fluxo de cadastro mobile-first",
+    "description": "Validar foco visível e labels associados nos campos obrigatórios.",
+    "assignee": "Marina Costa",
+    "team": "Plataforma Web",
+    "priority": "Alta",
+    "status": "Em Progresso",
+    "dueDate": "2026-12-01"
+  },
+  {
+    "id": "task-102",
+    "title": "Publicar checklist de permissões por perfil",
+    "description": "Garantir clareza entre Administrador, Gerente, Membro e Observador.",
+    "assignee": "Rafael Lima",
+    "team": "Design & Produto",
+    "priority": "Média",
+    "status": "A Fazer",
+    "dueDate": "2026-12-03"
+  }
+]

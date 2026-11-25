@@ -1,0 +1,30 @@
+{
+  "name": "equipeflow-frontend",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test:e2e": "start-server-and-test dev http://localhost:5173 \"cypress run --e2e\"",
+    "test:component": "cypress run --component",
+    "check:secrets": "node ../.agents/skills/frontend-security-no-secrets/scripts/check-no-secrets.mjs ."
+  },
+  "dependencies": {
+    "materialize-css": "^1.0.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.0.0",
+    "@vitejs/plugin-react": "^4.3.4",
+    "axe-core": "^4.10.2",
+    "cypress": "^13.17.0",
+    "cypress-axe": "^1.6.0",
+    "start-server-and-test": "^2.0.8",
+    "tailwindcss": "^4.0.0",
+    "vite": "^6.0.3"
+  }
+}
