@@ -8,7 +8,8 @@ export function UserRegisterPage({ onAnnounce }) {
   const [form, setForm] = useState({
     name: '',
     email: '',
-    role: 'Membro Colaborador',
+    department: 'Segurança e Plataforma',
+    role: 'Usuário Padrão',
     password: '',
     confirmPassword: '',
     acceptedTerms: false,
@@ -19,18 +20,18 @@ export function UserRegisterPage({ onAnnounce }) {
 
   const validate = () => {
     const nextErrors = {};
-    if (!form.name.trim()) nextErrors.name = 'Informe seu nome completo.';
+    if (!form.name.trim()) nextErrors.name = 'Informe o nome completo do usuário.';
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
       nextErrors.email = 'Informe um e-mail válido.';
     }
-    if (form.password.length < 8) {
-      nextErrors.password = 'A senha deve conter pelo menos 8 caracteres.';
+    if (form.password.length < 10) {
+      nextErrors.password = 'A senha deve conter pelo menos 10 caracteres.';
     }
     if (form.confirmPassword !== form.password) {
       nextErrors.confirmPassword = 'A confirmação de senha não confere.';
     }
     if (!form.acceptedTerms) {
-      nextErrors.acceptedTerms = 'É necessário aceitar os termos de uso da equipe.';
+      nextErrors.acceptedTerms = 'É necessário aceitar a política de privacidade e acesso.';
     }
     return nextErrors;
   };
@@ -50,6 +51,7 @@ export function UserRegisterPage({ onAnnounce }) {
     const result = await registerUser({
       name: form.name.trim(),
       email: form.email.trim(),
+      department: form.department,
       role: form.role,
       password: form.password,
     });
@@ -59,7 +61,8 @@ export function UserRegisterPage({ onAnnounce }) {
     setForm({
       name: '',
       email: '',
-      role: 'Membro Colaborador',
+      department: 'Segurança e Plataforma',
+      role: 'Usuário Padrão',
       password: '',
       confirmPassword: '',
       acceptedTerms: false,
@@ -78,14 +81,14 @@ export function UserRegisterPage({ onAnnounce }) {
             Cadastro de Usuário
           </h1>
           <p className="mt-1 mb-0 text-sm sm:text-base text-[#1F1624]">
-            Crie sua conta para colaborar em tarefas, prazos e projetos da sua equipe.
+            Provisione uma nova conta com perfil de acesso, departamento e política segura de senha.
           </p>
         </div>
         <Link
-          to="/cadastro-equipe"
+          to="/grupos-acesso"
           className="min-h-[44px] px-4 inline-flex items-center justify-center rounded-lg border border-[#43054E] text-[#43054E] bg-white hover:bg-[#F8F5F9] text-sm font-semibold"
         >
-          Ir para Cadastro de Equipe
+          Ir para Grupos de Acesso
         </Link>
       </section>
 
@@ -99,7 +102,7 @@ export function UserRegisterPage({ onAnnounce }) {
             Conta criada para {submittedUser.name}
           </p>
           <p className="text-sm mt-1 mb-0">
-            Perfil inicial: {submittedUser.role}. Agora você já pode criar ou ingressar em uma equipe.
+            Perfil atribuído: {submittedUser.role} • Departamento: {submittedUser.department}.
           </p>
         </div>
       ) : null}
@@ -129,24 +132,39 @@ export function UserRegisterPage({ onAnnounce }) {
             placeholder="nome@empresa.com"
           />
 
-          <AccessibleField
-            id="user-role"
-            as="select"
-            label="Perfil desejado na equipe"
-            value={form.role}
-            onChange={(e) => setForm((prev) => ({ ...prev, role: e.target.value }))}
-          >
-            <option value="Líder / Administrador de Equipe">Líder / Administrador de Equipe</option>
-            <option value="Gerente de Projeto">Gerente de Projeto</option>
-            <option value="Membro Colaborador">Membro Colaborador</option>
-            <option value="Observador / Convidado">Observador / Convidado</option>
-          </AccessibleField>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <AccessibleField
+              id="user-department"
+              as="select"
+              label="Departamento"
+              value={form.department}
+              onChange={(e) => setForm((prev) => ({ ...prev, department: e.target.value }))}
+            >
+              <option value="Segurança e Plataforma">Segurança e Plataforma</option>
+              <option value="Operações de TI">Operações de TI</option>
+              <option value="Atendimento e Suporte">Atendimento e Suporte</option>
+              <option value="Recursos Humanos">Recursos Humanos</option>
+            </AccessibleField>
+
+            <AccessibleField
+              id="user-role"
+              as="select"
+              label="Perfil de acesso"
+              value={form.role}
+              onChange={(e) => setForm((prev) => ({ ...prev, role: e.target.value }))}
+            >
+              <option value="Administrador Geral">Administrador Geral</option>
+              <option value="Gestor de Acessos">Gestor de Acessos</option>
+              <option value="Usuário Padrão">Usuário Padrão</option>
+              <option value="Auditor / Somente Leitura">Auditor / Somente Leitura</option>
+            </AccessibleField>
+          </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <AccessibleField
               id="user-password"
               type="password"
-              label="Senha (mínimo 8 caracteres)"
+              label="Senha (mínimo 10 caracteres)"
               required
               autoComplete="new-password"
               value={form.password}
@@ -183,7 +201,7 @@ export function UserRegisterPage({ onAnnounce }) {
                 className="mt-1 h-5 w-5 accent-[#43054E]"
               />
               <span>
-                Concordo com as políticas de uso e privacidade do EquipeFlow (autenticação protegida por sessão no servidor).
+                Concordo com as políticas de uso, privacidade (LGPD) e autenticação por cookie HttpOnly gerenciada pelo backend.
               </span>
             </label>
             {errors.acceptedTerms ? (
@@ -198,7 +216,7 @@ export function UserRegisterPage({ onAnnounce }) {
               to="/"
               className="btn-flat min-h-[44px] px-5 inline-flex items-center justify-center rounded-lg border border-[#E5DCE8] text-[#43054E]"
             >
-              Voltar ao Quadro
+              Voltar ao Diretório
             </Link>
             <button
               type="submit"
@@ -206,7 +224,7 @@ export function UserRegisterPage({ onAnnounce }) {
               data-cy="user-register-submit"
               className="btn min-h-[44px] px-6 bg-[#43054E] text-white font-semibold rounded-lg cursor-pointer"
             >
-              {isSubmitting ? 'Cadastrando...' : 'Criar Conta'}
+              {isSubmitting ? 'Cadastrando...' : 'Criar Usuário'}
             </button>
           </div>
         </form>

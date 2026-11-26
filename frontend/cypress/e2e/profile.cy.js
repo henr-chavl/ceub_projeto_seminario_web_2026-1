@@ -1,11 +1,11 @@
-describe('Tela de Funcionalidades do Perfil - Gerenciador de Tarefas para Equipes', () => {
+describe('Tela de Perfis de Acesso e Preferências - Gestão de Usuários', () => {
   beforeEach(() => {
     cy.intercept('PUT', '**/api/profile/preferences', (req) => {
       req.reply({
         statusCode: 200,
         body: {
           ...req.body,
-          savedAt: '2026-11-25T14:00:00.000Z',
+          savedAt: '2026-11-26T14:00:00.000Z',
         },
       });
     }).as('savePreferences');
@@ -20,13 +20,13 @@ describe('Tela de Funcionalidades do Perfil - Gerenciador de Tarefas para Equipe
     cy.checkNoHorizontalOverflow();
 
     // Troca de perfil via abas acessíveis
-    cy.get('[data-cy="role-tab-observer"]').click();
-    cy.get('[data-cy="role-tab-observer"]').should('have.attr', 'aria-selected', 'true');
-    cy.get('[data-cy="role-details-panel"]').should('contain', 'Observador / Convidado');
+    cy.get('[data-cy="role-tab-auditor"]').click();
+    cy.get('[data-cy="role-tab-auditor"]').should('have.attr', 'aria-selected', 'true');
+    cy.get('[data-cy="role-details-panel"]').should('contain', 'Auditor / Somente Leitura');
     cy.get('[data-cy="role-details-panel"]').should('contain', 'Restrito');
 
     cy.get('[data-cy="role-tab-admin"]').click();
-    cy.get('[data-cy="role-details-panel"]').should('contain', 'Gestão de Tarefas e Fluxo de Trabalho');
+    cy.get('[data-cy="role-details-panel"]').should('contain', 'Ciclo de Vida de Contas (Provisionamento)');
 
     // Interage com Materialize Collapsible
     cy.get('[data-cy="materialize-collapsible"] button').eq(1).click();
@@ -34,7 +34,7 @@ describe('Tela de Funcionalidades do Perfil - Gerenciador de Tarefas para Equipe
 
     // Atualiza preferências sem armazenar tokens
     cy.get('#profile-display-name').clear().type('Marina Costa Silva');
-    cy.get('#pref-dailyDigest').check();
+    cy.get('#pref-weeklyAuditDigest').check();
     cy.get('[data-cy="save-profile-preferences"]').click();
 
     cy.wait('@savePreferences');
@@ -48,8 +48,8 @@ describe('Tela de Funcionalidades do Perfil - Gerenciador de Tarefas para Equipe
     cy.injectAxe();
 
     cy.checkVisualIdentity();
-    cy.get('[data-cy="role-tab-member"]').click();
-    cy.get('[data-cy="role-details-panel"]').should('contain', 'Membro Colaborador');
+    cy.get('[data-cy="role-tab-standard"]').click();
+    cy.get('[data-cy="role-details-panel"]').should('contain', 'Usuário Padrão');
     cy.checkWcagAA();
   });
 });

@@ -27,7 +27,7 @@ export function AppLayout({ children, liveMessage }) {
       <footer className="border-t border-[#E5DCE8] bg-white py-5 px-4 sm:px-6 lg:px-8 mt-auto">
         <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-sm text-[#1F1624]">
           <p className="m-0 font-semibold text-[#43054E]">
-            EquipeFlow — Gerenciador de Tarefas para Equipes
+            UserFlow — Sistema de Gestão de Usuários
           </p>
           <p className="m-0">
             Interface mobile-first e acessível (WCAG 2.1 AA)

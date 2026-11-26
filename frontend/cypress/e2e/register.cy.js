@@ -1,4 +1,4 @@
-describe('Telas de Cadastro - Usuário e Equipe', () => {
+describe('Telas de Cadastro - Usuário e Grupos de Acesso', () => {
   beforeEach(() => {
     cy.intercept('POST', '**/api/users/register', (req) => {
       req.reply({
@@ -7,20 +7,22 @@ describe('Telas de Cadastro - Usuário e Equipe', () => {
           id: 'user-10',
           name: req.body.name,
           email: req.body.email,
+          department: req.body.department,
           role: req.body.role,
+          status: 'Ativo',
         },
       });
     }).as('registerUser');
 
-    cy.intercept('POST', '**/api/teams', (req) => {
+    cy.intercept('POST', '**/api/access-groups', (req) => {
       req.reply({
         statusCode: 201,
         body: {
-          id: 'team-10',
+          id: 'group-10',
           ...req.body,
         },
       });
-    }).as('createTeam');
+    }).as('createAccessGroup');
   });
 
   it('valida e envia cadastro de usuário no mobile (375x667) mantendo acessibilidade WCAG AA', () => {
@@ -39,10 +41,11 @@ describe('Telas de Cadastro - Usuário e Equipe', () => {
 
     // Preenche corretamente e envia
     cy.get('#user-name').type('Ana Beatriz Oliveira');
-    cy.get('#user-email').type('ana.oliveira@equipeflow.test');
-    cy.get('#user-role').select('Gerente de Projeto');
-    cy.get('#user-password').type('SenhaForte123');
-    cy.get('#user-confirm-password').type('SenhaForte123');
+    cy.get('#user-email').type('ana.oliveira@userflow.test');
+    cy.get('#user-department').select('Operações de TI');
+    cy.get('#user-role').select('Gestor de Acessos');
+    cy.get('#user-password').type('SenhaForte1234');
+    cy.get('#user-confirm-password').type('SenhaForte1234');
     cy.get('#user-terms').check();
     cy.get('[data-cy="user-register-submit"]').click();
 
@@ -51,25 +54,26 @@ describe('Telas de Cadastro - Usuário e Equipe', () => {
     cy.checkWcagAA();
   });
 
-  it('valida e envia cadastro de equipe no desktop (1280x720) mantendo identidade visual e WCAG AA', () => {
+  it('valida e envia cadastro de grupo de acesso no desktop (1280x720) mantendo identidade visual e WCAG AA', () => {
     cy.viewport(1280, 720);
-    cy.visit('/cadastro-equipe');
+    cy.visit('/grupos-acesso');
     cy.injectAxe();
 
     cy.checkVisualIdentity();
 
-    cy.get('[data-cy="team-register-submit"]').click();
-    cy.get('#team-name').should('have.attr', 'aria-invalid', 'true');
-    cy.get('#team-name-error').should('be.visible');
+    cy.get('[data-cy="group-register-submit"]').click();
+    cy.get('#group-name').should('have.attr', 'aria-invalid', 'true');
+    cy.get('#group-name-error').should('be.visible');
 
-    cy.get('#team-name').type('Squad Experiência Mobile');
-    cy.get('#team-department').select('Design e Experiência');
-    cy.get('#team-objective').type('Entregar interface acessível e mobile-first para gestão de tarefas.');
-    cy.get('#team-members').type('ana@equipeflow.test, carlos@equipeflow.test');
-    cy.get('[data-cy="team-register-submit"]').click();
+    cy.get('#group-name').type('Auditores de Conformidade');
+    cy.get('#group-department').select('Segurança e Plataforma');
+    cy.get('#group-access-level').select('Auditoria (somente leitura)');
+    cy.get('#group-description').type('Grupo para inspeção de contas, status de MFA e histórico de acessos.');
+    cy.get('#group-users').type('ana@userflow.test, carlos@userflow.test');
+    cy.get('[data-cy="group-register-submit"]').click();
 
-    cy.wait('@createTeam');
-    cy.get('[data-cy="team-register-success"]').should('contain', 'Squad Experiência Mobile');
+    cy.wait('@createAccessGroup');
+    cy.get('[data-cy="group-register-success"]').should('contain', 'Auditores de Conformidade');
     cy.checkWcagAA();
   });
 });

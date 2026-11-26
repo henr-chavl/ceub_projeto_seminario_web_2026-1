@@ -16,7 +16,7 @@ function ModalHarness() {
       </button>
       <MaterializeModal
         id="test-modal"
-        title="Detalhes da Tarefa"
+        title="Detalhes do Usuário"
         isOpen={open}
         onClose={() => setOpen(false)}
       >
@@ -33,7 +33,7 @@ describe('Componente MaterializeModal', () => {
     cy.injectAxe();
 
     cy.get('[data-cy="open-harness-modal"]').click();
-    cy.get('[role="dialog"]').should('be.visible').and('contain', 'Detalhes da Tarefa');
+    cy.get('[role="dialog"]').should('be.visible').and('contain', 'Detalhes do Usuário');
     cy.checkWcagAA();
 
     cy.get('[data-cy="modal-close-btn"]').click();

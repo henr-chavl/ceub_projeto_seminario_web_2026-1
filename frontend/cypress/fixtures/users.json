@@ -1,0 +1,22 @@
+[
+  {
+    "id": "user-101",
+    "name": "Marina Costa",
+    "email": "marina.costa@userflow.test",
+    "department": "Segurança e Plataforma",
+    "role": "Administrador Geral",
+    "status": "Ativo",
+    "mfaEnabled": true,
+    "createdAt": "2026-10-12"
+  },
+  {
+    "id": "user-102",
+    "name": "Rafael Lima",
+    "email": "rafael.lima@userflow.test",
+    "department": "Operações de TI",
+    "role": "Gestor de Acessos",
+    "status": "Pendente",
+    "mfaEnabled": false,
+    "createdAt": "2026-11-18"
+  }
+]

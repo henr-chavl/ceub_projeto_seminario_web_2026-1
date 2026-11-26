@@ -3,10 +3,10 @@ import { NavLink } from 'react-router-dom';
 import M from 'materialize-css';
 
 const NAV_LINKS = [
-  { to: '/', label: 'Tela Principal' },
+  { to: '/', label: 'Diretório de Usuários' },
   { to: '/cadastro', label: 'Cadastro de Usuário' },
-  { to: '/cadastro-equipe', label: 'Cadastro de Equipe' },
-  { to: '/perfil', label: 'Perfil e Funcionalidades' },
+  { to: '/grupos-acesso', label: 'Grupos de Acesso' },
+  { to: '/perfil', label: 'Perfis e Permissões' },
 ];
 
 export function MaterializeNavbar() {
@@ -30,55 +30,57 @@ export function MaterializeNavbar() {
   };
 
   return (
-    <header className="sticky top-0 z-40 shadow-sm">
-      <nav
-        className="bg-[#43054E] text-white h-16 flex items-center"
-        aria-label="Navegação principal"
-      >
-        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
-          <div className="flex items-center gap-3">
-            <button
-              type="button"
-              data-target="mobile-sidenav"
-              data-cy="mobile-menu-trigger"
-              className="sidenav-trigger lg:hidden min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-lg text-white hover:bg-[#5A0B68] border border-white/20 cursor-pointer"
-              aria-label="Abrir menu de navegação"
-              aria-controls="mobile-sidenav"
-            >
-              <span aria-hidden="true" className="text-xl leading-none font-bold">
-                ☰
-              </span>
-            </button>
+    <>
+      <header className="sticky top-0 z-40 shadow-sm">
+        <nav
+          className="bg-[#43054E] text-white h-16 flex items-center"
+          aria-label="Navegação principal"
+        >
+          <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between gap-4">
+            <div className="flex items-center gap-3">
+              <button
+                type="button"
+                data-target="mobile-sidenav"
+                data-cy="mobile-menu-trigger"
+                className="sidenav-trigger lg:hidden min-h-[44px] min-w-[44px] inline-flex items-center justify-center rounded-lg text-white hover:bg-[#5A0B68] border border-white/20 cursor-pointer"
+                aria-label="Abrir menu de navegação"
+                aria-controls="mobile-sidenav"
+              >
+                <span aria-hidden="true" className="text-xl leading-none font-bold">
+                  ☰
+                </span>
+              </button>
 
-            <NavLink
-              to="/"
-              className="text-lg sm:text-xl font-bold text-white tracking-tight inline-flex items-center min-h-[44px]"
-            >
-              EquipeFlow
-            </NavLink>
+              <NavLink
+                to="/"
+                className="text-lg sm:text-xl font-bold text-white tracking-tight inline-flex items-center min-h-[44px]"
+              >
+                UserFlow
+              </NavLink>
+            </div>
+
+            <ul className="hidden lg:flex items-center gap-2 m-0">
+              {NAV_LINKS.map((link) => (
+                <li key={link.to} className="float-none">
+                  <NavLink
+                    to={link.to}
+                    end={link.to === '/'}
+                    className={({ isActive }) =>
+                      `px-3 py-2 rounded-lg text-sm font-semibold min-h-[44px] inline-flex items-center transition-colors ${
+                        isActive
+                          ? 'bg-white text-[#43054E]'
+                          : 'text-white hover:bg-[#5A0B68]'
+                      }`
+                    }
+                  >
+                    {link.label}
+                  </NavLink>
+                </li>
+              ))}
+            </ul>
           </div>
-
-          <ul className="hidden lg:flex items-center gap-2 m-0">
-            {NAV_LINKS.map((link) => (
-              <li key={link.to} className="float-none">
-                <NavLink
-                  to={link.to}
-                  end={link.to === '/'}
-                  className={({ isActive }) =>
-                    `px-3 py-2 rounded-lg text-sm font-semibold min-h-[44px] inline-flex items-center transition-colors ${
-                      isActive
-                        ? 'bg-white text-[#43054E]'
-                        : 'text-white hover:bg-[#5A0B68]'
-                    }`
-                  }
-                >
-                  {link.label}
-                </NavLink>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </nav>
+        </nav>
+      </header>
 
       <ul
         id="mobile-sidenav"
@@ -87,8 +89,8 @@ export function MaterializeNavbar() {
         aria-label="Menu de navegação móvel"
       >
         <li className="bg-[#43054E] text-white px-5 py-4">
-          <p className="text-base font-bold m-0 text-white">EquipeFlow</p>
-          <p className="text-xs m-0 text-white/90">Gestão de Tarefas para Equipes</p>
+          <p className="text-base font-bold m-0 text-white">UserFlow</p>
+          <p className="text-xs m-0 text-white/90">Sistema de Gestão de Usuários</p>
         </li>
         {NAV_LINKS.map((link) => (
           <li key={link.to}>
@@ -109,6 +111,6 @@ export function MaterializeNavbar() {
           </li>
         ))}
       </ul>
-    </header>
+    </>
   );
 }

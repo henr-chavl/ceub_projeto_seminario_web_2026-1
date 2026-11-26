@@ -22,25 +22,41 @@ async function request(path, options = {}) {
   return response.json();
 }
 
-export async function fetchTasks(fallbackTasks) {
+export async function fetchUsers(fallbackUsers) {
   try {
-    const data = await request('/tasks', { method: 'GET' });
-    return Array.isArray(data) ? data : fallbackTasks;
+    const data = await request('/users', { method: 'GET' });
+    return Array.isArray(data) ? data : fallbackUsers;
   } catch {
-    return fallbackTasks;
+    return fallbackUsers;
   }
 }
 
-export async function createTask(payload) {
+export async function createUser(payload) {
   try {
-    return await request('/tasks', {
+    return await request('/users', {
       method: 'POST',
       body: JSON.stringify(payload),
     });
   } catch {
     return {
       ...payload,
-      id: `task-${Date.now()}`,
+      id: `user-${Date.now()}`,
+      createdAt: new Date().toISOString().slice(0, 10),
+      offlineDemo: true,
+    };
+  }
+}
+
+export async function updateUserStatus(userId, status) {
+  try {
+    return await request(`/users/${userId}/status`, {
+      method: 'PATCH',
+      body: JSON.stringify({ status }),
+    });
+  } catch {
+    return {
+      id: userId,
+      status,
       offlineDemo: true,
     };
   }
@@ -57,21 +73,23 @@ export async function registerUser(payload) {
       id: `user-${Date.now()}`,
       name: payload.name,
       email: payload.email,
+      department: payload.department,
       role: payload.role,
+      status: 'Ativo',
       offlineDemo: true,
     };
   }
 }
 
-export async function createTeam(payload) {
+export async function createAccessGroup(payload) {
   try {
-    return await request('/teams', {
+    return await request('/access-groups', {
       method: 'POST',
       body: JSON.stringify(payload),
     });
   } catch {
     return {
-      id: `team-${Date.now()}`,
+      id: `group-${Date.now()}`,
       ...payload,
       offlineDemo: true,
     };

@@ -3,7 +3,7 @@ import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { AppLayout } from './components/AppLayout';
 import { HomePage } from './pages/HomePage';
 import { UserRegisterPage } from './pages/UserRegisterPage';
-import { TeamRegisterPage } from './pages/TeamRegisterPage';
+import { AccessGroupsPage } from './pages/AccessGroupsPage';
 import { ProfileFeaturesPage } from './pages/ProfileFeaturesPage';
 
 export function App() {
@@ -19,8 +19,8 @@ export function App() {
             element={<UserRegisterPage onAnnounce={setLiveMessage} />}
           />
           <Route
-            path="/cadastro-equipe"
-            element={<TeamRegisterPage onAnnounce={setLiveMessage} />}
+            path="/grupos-acesso"
+            element={<AccessGroupsPage onAnnounce={setLiveMessage} />}
           />
           <Route
             path="/perfil"

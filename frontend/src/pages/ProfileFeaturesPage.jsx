@@ -10,10 +10,10 @@ export function ProfileFeaturesPage({ onAnnounce }) {
   const [preferences, setPreferences] = useState({
     displayName: 'Marina Costa',
     timezone: 'America/Sao_Paulo',
-    notifyAssigned: true,
-    notifyMentions: true,
-    notifyDeadlines: true,
-    dailyDigest: false,
+    notifyLoginAlerts: true,
+    notifyRoleChanges: true,
+    notifyPendingUsers: true,
+    weeklyAuditDigest: false,
     twoFactorEnabled: true,
   });
   const [savedFeedback, setSavedFeedback] = useState('');
@@ -27,7 +27,7 @@ export function ProfileFeaturesPage({ onAnnounce }) {
       ...preferences,
       activeRolePreview: selectedRole.id,
     });
-    const message = 'Preferências do perfil atualizadas com sucesso.';
+    const message = 'Preferências da conta atualizadas com sucesso.';
     setSavedFeedback(message);
     onAnnounce?.(message);
     M.toast({ html: message, classes: 'bg-[#43054E] text-white' });
@@ -37,21 +37,21 @@ export function ProfileFeaturesPage({ onAnnounce }) {
     <div className="space-y-8">
       <section className="border-b border-[#E5DCE8] pb-5">
         <h1 className="text-2xl sm:text-3xl font-bold text-[#43054E] m-0">
-          Funcionalidades do Perfil no Gerenciador de Tarefas
+          Perfis de Acesso e Preferências de Usuário
         </h1>
         <p className="mt-1.5 mb-0 text-sm sm:text-base text-[#1F1624]">
-          Explore as permissões, recursos de colaboração, notificações e controles de segurança disponíveis para cada perfil da equipe.
+          Inspecione permissões RBAC, módulos de segurança de identidade e preferências pessoais da conta.
         </p>
       </section>
 
       <section aria-labelledby="role-selector-heading" className="space-y-4">
         <h2 id="role-selector-heading" className="text-xl font-bold text-[#43054E] m-0">
-          1. Selecione um Perfil para Inspecionar Recursos
+          1. Selecione um Perfil para Inspecionar Permissões
         </h2>
 
         <div
           role="tablist"
-          aria-label="Perfis de usuário na equipe"
+          aria-label="Perfis de acesso de usuários"
           className="flex flex-wrap gap-2"
         >
           {ROLE_PROFILES.map((role) => {
@@ -129,7 +129,7 @@ export function ProfileFeaturesPage({ onAnnounce }) {
               2. Módulos e Recursos do Perfil
             </h3>
             <p className="text-sm text-[#1F1624] m-0">
-              Expanda cada categoria para ver como este perfil interage no gerenciador de tarefas:
+              Expanda cada categoria para ver como este perfil atua na gestão de usuários:
             </p>
             <MaterializeCollapsible
               idPrefix={`role-${selectedRole.id}`}
@@ -141,10 +141,10 @@ export function ProfileFeaturesPage({ onAnnounce }) {
 
       <section aria-labelledby="preferences-heading" className="card p-5 sm:p-6 bg-white">
         <h2 id="preferences-heading" className="text-xl font-bold text-[#43054E] mt-0 mb-1">
-          3. Preferências Pessoais, Notificações e Segurança da Conta
+          3. Preferências Pessoais, Alertas e Segurança da Conta
         </h2>
         <p className="text-sm text-[#1F1624] mb-5">
-          Ajuste como você recebe alertas da equipe e mantenha a proteção da sua sessão no servidor (sem armazenamento de tokens no navegador).
+          Ajuste suas preferências de segurança e notificações de acesso (sessão JWT protegida via cookie HttpOnly no backend).
         </p>
 
         {savedFeedback ? (
@@ -161,7 +161,7 @@ export function ProfileFeaturesPage({ onAnnounce }) {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <AccessibleField
               id="profile-display-name"
-              label="Nome de exibição na equipe"
+              label="Nome de exibição do usuário"
               required
               value={preferences.displayName}
               onChange={(e) =>
@@ -172,7 +172,7 @@ export function ProfileFeaturesPage({ onAnnounce }) {
             <AccessibleField
               id="profile-timezone"
               as="select"
-              label="Fuso horário para prazos"
+              label="Fuso horário da auditoria"
               value={preferences.timezone}
               onChange={(e) =>
                 setPreferences((prev) => ({ ...prev, timezone: e.target.value }))
@@ -191,24 +191,24 @@ export function ProfileFeaturesPage({ onAnnounce }) {
 
             {[
               {
-                key: 'notifyAssigned',
-                label: 'Notificar quando uma nova tarefa for atribuída a mim',
+                key: 'notifyLoginAlerts',
+                label: 'Alertar quando houver novo login em dispositivo desconhecido',
               },
               {
-                key: 'notifyMentions',
-                label: 'Notificar quando eu for mencionado em comentários (@membro)',
+                key: 'notifyRoleChanges',
+                label: 'Notificar alterações no meu perfil de acesso ou grupo',
               },
               {
-                key: 'notifyDeadlines',
-                label: 'Enviar lembrete 24h antes do prazo de entrega',
+                key: 'notifyPendingUsers',
+                label: 'Avisar sobre novos usuários pendentes de aprovação',
               },
               {
-                key: 'dailyDigest',
-                label: 'Receber resumo diário das entregas da equipe',
+                key: 'weeklyAuditDigest',
+                label: 'Receber resumo semanal de auditoria de contas',
               },
               {
                 key: 'twoFactorEnabled',
-                label: 'Exigir verificação em duas etapas gerenciada pelo backend',
+                label: 'Exigir verificação em duas etapas (MFA) gerenciada pelo backend',
               },
             ].map((item) => (
               <label
@@ -239,7 +239,7 @@ export function ProfileFeaturesPage({ onAnnounce }) {
               data-cy="save-profile-preferences"
               className="btn min-h-[44px] px-6 bg-[#43054E] text-white font-semibold rounded-lg cursor-pointer"
             >
-              Salvar Preferências do Perfil
+              Salvar Preferências da Conta
             </button>
           </div>
         </form>
