@@ -33,7 +33,10 @@ describe('Componente MaterializeModal', () => {
     cy.injectAxe();
 
     cy.get('[data-cy="open-harness-modal"]').click();
-    cy.get('[role="dialog"]').should('be.visible').and('contain', 'Detalhes do Usuário');
+    cy.get('[role="dialog"]')
+      .should('be.visible')
+      .and('have.css', 'opacity', '1')
+      .and('contain', 'Detalhes do Usuário');
     cy.checkWcagAA();
 
     cy.get('[data-cy="modal-close-btn"]').click();

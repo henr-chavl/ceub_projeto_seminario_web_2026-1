@@ -1,6 +1,6 @@
 import { MaterializeNavbar } from './materialize/MaterializeNavbar';
 
-export function AppLayout({ children, liveMessage }) {
+export function AppLayout({ children, liveMessage, currentUser, onLogout }) {
   return (
     <div className="min-h-screen flex flex-col bg-white text-[#1F1624]">
       <a
@@ -10,7 +10,7 @@ export function AppLayout({ children, liveMessage }) {
         Pular para o conteúdo principal
       </a>
 
-      <MaterializeNavbar />
+      <MaterializeNavbar currentUser={currentUser} onLogout={onLogout} />
 
       <div aria-live="polite" className="sr-only" data-cy="live-region">
         {liveMessage}

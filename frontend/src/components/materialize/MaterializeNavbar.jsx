@@ -7,9 +7,10 @@ const NAV_LINKS = [
   { to: '/cadastro', label: 'Cadastro de Usuário' },
   { to: '/grupos-acesso', label: 'Grupos de Acesso' },
   { to: '/perfil', label: 'Perfis e Permissões' },
+  { to: '/login', label: 'Entrar' },
 ];
 
-export function MaterializeNavbar() {
+export function MaterializeNavbar({ currentUser, onLogout }) {
   const sidenavRef = useRef(null);
   const instanceRef = useRef(null);
 
@@ -60,7 +61,7 @@ export function MaterializeNavbar() {
             </div>
 
             <ul className="hidden lg:flex items-center gap-2 m-0">
-              {NAV_LINKS.map((link) => (
+              {NAV_LINKS.filter((l) => !(currentUser && l.to === '/login')).map((link) => (
                 <li key={link.to} className="float-none">
                   <NavLink
                     to={link.to}
@@ -77,6 +78,17 @@ export function MaterializeNavbar() {
                   </NavLink>
                 </li>
               ))}
+              {currentUser ? (
+                <li className="float-none">
+                  <button
+                    type="button"
+                    onClick={onLogout}
+                    className="px-3 py-2 rounded-lg text-sm font-semibold min-h-[44px] inline-flex items-center border border-white/40 text-white hover:bg-[#5A0B68] cursor-pointer"
+                  >
+                    Sair ({currentUser.name.split(' ')[0]})
+                  </button>
+                </li>
+              ) : null}
             </ul>
           </div>
         </nav>
